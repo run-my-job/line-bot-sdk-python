@@ -16,7 +16,8 @@ on:
         required: true
         type: string
       acknowledge_draft:
-        description: "I understand that I must re-edit and finalize the draft release (Y/N)"
+        description: "I understand that I must re-edit and finalize the draft release
+          (Y/N)"
         required: true
         type: choice
         options:
@@ -25,7 +26,7 @@ on:
 
 jobs:
   validate-input:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions: {}
     steps:
       - name: Validate Acknowledgement
@@ -40,7 +41,7 @@ jobs:
           exit 1
 
   create-draft-release:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: validate-input
     permissions:
       contents: write
@@ -112,7 +113,8 @@ jobs:
         id: title
         env:
           # "vX.Y.Z Release Title"
-          RAW_TITLE: ${{ steps.calculate-version.outputs.new_version }} ${{ github.event.inputs.release_title }}
+          RAW_TITLE: ${{ steps.calculate-version.outputs.new_version }} ${{ 
+            github.event.inputs.release_title }}
         run: |
           # Print RAW_TITLE safely, then escape double quotes
           SANITIZED_TITLE="$(printf '%s' "$RAW_TITLE" | sed 's/"/\\"/g')"
